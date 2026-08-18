@@ -4,13 +4,26 @@
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
 <title>PropStory — address → GDEX climate history</title>
+<meta name="description" content="Enter an address, get its climate history (snow, wind, temperature) from NSF NCAR GDEX." />
+<meta name="theme-color" content="#0f1720" />
+<link rel="manifest" href="manifest.webmanifest" />
+<link rel="icon" href="icons/favicon-32.png" sizes="32x32" type="image/png" />
+<link rel="icon" href="icons/favicon-16.png" sizes="16x16" type="image/png" />
+<link rel="icon" href="icons/logo.svg" type="image/svg+xml" />
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png" />
+<meta name="mobile-web-app-capable" content="yes" />
+<meta property="og:title" content="PropStory" />
+<meta property="og:description" content="A property's climate history — snow, wind, temperature — from NSF NCAR GDEX." />
+<meta property="og:image" content="icons/icon-512.png" />
 <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
 <style>
   :root { --bg:#0f1720; --card:#16212e; --fg:#e6edf3; --muted:#9fb0c0; --accent:#4f9dde; }
   * { box-sizing:border-box; }
   body { margin:0; font:14px/1.45 system-ui,Segoe UI,Roboto,sans-serif; background:var(--bg); color:var(--fg); }
   header { padding:14px 18px; border-bottom:1px solid #243140; }
-  h1 { margin:0; font-size:18px; } h1 small { color:var(--muted); font-weight:400; }
+  h1 { margin:0; font-size:18px; display:flex; align-items:center; gap:10px; }
+  h1 small { color:var(--muted); font-weight:400; }
+  h1 img { width:28px; height:28px; border-radius:7px; flex:0 0 auto; }
   .wrap { display:grid; grid-template-columns: 360px 1fr; gap:16px; padding:16px; }
   @media (max-width:880px){ .wrap{ grid-template-columns:1fr; } }
   .card { background:var(--card); border:1px solid #243140; border-radius:10px; padding:14px; }
@@ -31,7 +44,8 @@
 </head>
 <body>
 <header>
-  <h1>PropStory <small>— enter an address, get its climate history from NSF NCAR GDEX (ERA5)</small></h1>
+  <h1><img src="icons/icon-192.png" alt="" width="28" height="28" />PropStory
+    <small>— enter an address, get its climate history from NSF NCAR GDEX (ERA5)</small></h1>
 </header>
 <div class="wrap">
   <div>

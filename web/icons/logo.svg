@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="PropStory">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2b3d"/>
+      <stop offset="1" stop-color="#0b1219"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="64"/>
+    </filter>
+    <clipPath id="card"><rect width="1024" height="1024" rx="228" ry="228"/></clipPath>
+    <clipPath id="back"><polygon points="0,1024 196,500 420,726 628,604 830,540 1024,772 1024,1024"/></clipPath>
+    <clipPath id="front"><polygon points="56,1024 410,300 560,502 682,388 984,1024"/></clipPath>
+  </defs>
+  <g clip-path="url(#card)">
+    <rect width="1024" height="1024" fill="url(#sky)"/>
+    <circle cx="768" cy="248" r="104" fill="#4f9dde" fill-opacity="0.82" filter="url(#soft)"/>
+    <circle cx="768" cy="248" r="46" fill="#dfecf9"/>
+    <polygon points="0,1024 196,500 420,726 628,604 830,540 1024,772 1024,1024" fill="#2f4a63"/>
+    <g clip-path="url(#back)"><polygon points="-40,-40 1064,-40 1024,628 900,650 700,616 430,654 210,612 0,646" fill="#96b0c6"/></g>
+    <polygon points="56,1024 410,300 560,502 682,388 984,1024" fill="#4f9dde"/>
+    <g clip-path="url(#front)"><polygon points="-40,-40 1064,-40 1024,452 790,478 660,436 540,476 430,430 330,474 180,436 0,470" fill="#f0f8ff"/></g>
+    <g clip-path="url(#front)">
+      <path d="M 404,352 C 286,578 592,664 470,986" fill="none" stroke="#ffffff" stroke-opacity="0.93"
+            stroke-width="32" stroke-linecap="round"/>
+    </g>
+  </g>
+</svg>

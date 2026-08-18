@@ -1,3 +1,5 @@
+<img src="web/icons/icon-192.png" width="84" align="right" alt="PropStory logo" />
+
 # PropStory
 
 **Enter an address → get its climate history (tables, plots, map) built from
@@ -105,7 +107,11 @@ web/
   index.html        UI (address box, map, charts, tables)
   app.js            fast-path JSON render + on-demand "[cell-request]" issue opener
   data/<cell>.json  precomputed, point-optimized cells (GDEX-sourced)
+  icons/            app mark: PWA/Android icons, maskable icon, favicons, logo.svg
+  manifest.webmanifest  installable (Android home screen) metadata
   test/smoke.mjs    headless-browser test of the real flow
+tools/
+  make_logo.py      renders every icon size + logo.svg + root idea_logo.png
 propstory/
   gdex.py           GDEX access recipe (ERA5 per-var Zarr, CONUS404 kerchunk/nc, retry)
   build_cache.py    GDEX → daily + climatology + records → web/data/<cell>.json

@@ -2,3 +2,5 @@ __pycache__/
 *.pyc
 reports/_*.md
 .venv/
+node_modules/
+package-lock.json
