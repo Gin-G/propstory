@@ -9,7 +9,7 @@ Project status, goals and the open to-do list live in [IDEA.md](IDEA.md). The Id
 - Front end: static `web/` (vanilla JS `app.js`, `index.html`, PWA manifest); zarrita from a CDN for live ARCO reads; Nominatim geocoding and Esri imagery called from the browser
 - Data pipeline: Python 3.11 package `propstory/` (numpy, pandas, xarray, zarr, dask, fsspec, pelicanfs) reading GDEX ERA5 `d633000` (and CONUS404 `d559000`) over OSDF/Pelican
 - Tests/probes: Node 20 + Playwright scripts in `web/test/`, installed ad hoc in CI (no `package.json` in the repo)
-- Serving: GitHub Pages, and an nginx:1.27-alpine image for Kubernetes
+- Serving: GitHub Pages, and an nginx-unprivileged image for Kubernetes
 
 ## Layout
 
@@ -19,7 +19,7 @@ Project status, goals and the open to-do list live in [IDEA.md](IDEA.md). The Id
 - `propstory/build_era5.py` – standalone ERA5 report (CSV/PNG) to `artifacts/`
 - `propstory/gdex.py` – GDEX access recipe (ERA5 per-variable Zarr, CONUS404, retries); `gdex_probe.py` – access probe
 - `propstory/cli.py` (`python -m propstory`), `conus404.py`, `climatology.py`, `report.py`, `geocode.py`, `demo.py` – CONUS404 report CLI with an offline synthetic demo
-- `deploy/` – `k8s.yaml` (Deployment/Service/Ingress), `nginx.conf`, `README.md`
+- `deploy/` – `k8s.yaml` (Deployment/Service/Ingress), `kustomization.yaml` (image tag), `nginx.conf`, `README.md`
 - `tools/make_logo.py` – renders every icon, `web/icons/logo.svg` and `idea_logo.png` (Pillow)
 - `reports/` – property write-ups; `reports/_*.md` is gitignored
 - `.github/workflows/` – 13 workflows; see Build/Test/Deploy
@@ -70,7 +70,7 @@ Precomputed and in-ARCO cells work without GDEX; other addresses fall back to th
 - GitHub Pages: `pages.yml` publishes `web/` on push to `main` or `claude/**` touching `web/**`. Pages must be enabled once by hand (Source: GitHub Actions).
 - On-demand cells: `cell-request.yml` runs on issues titled `[cell-request]` with `lat:`/`lon:` lines, builds the cell, pushes to `main`, closes the issue, and deploys Pages in the same run (a `GITHUB_TOKEN` push does not trigger `pages.yml`).
 - ARCO store: `arco-build.yml` (dispatch with bbox inputs, or push to `main` touching `build_arco.py`) commits `web/arco/` to `main`.
-- Kubernetes: `docker.yml` pushes `ghcr.io/gin-g/propstory-ui:latest` and `:<sha>` on push to `claude/**` touching `web/**`, `Dockerfile`, `deploy/nginx.conf` (not on `main`). Apply with `kubectl apply -f deploy/k8s.yaml` (namespace `propstory`, host `propstory.nickknows.net`, `letsencrypt-prod` issuer, optional `ghcr` pull secret); roll with `kubectl -n propstory rollout restart deployment/propstory-ui`. No ArgoCD manifest in this repo; public deployment is not verified yet (IDEA.md).
+- Kubernetes: `docker.yml` runs on pushes to `main` touching `web/**`, `Dockerfile`, `deploy/nginx.conf`, and after the cell/ARCO builds. It pushes `ghcr.io/gin-g/propstory-ui:<sha>` and commits that tag to `deploy/kustomization.yaml`; Argo CD (Application in Gin-G/argo-k8s-stuff) applies `deploy/` to namespace `propstory`, host `propstory.nickknows.net`. See deploy/README.md.
 
 ## Conventions
 
@@ -84,7 +84,6 @@ Precomputed and in-ARCO cells work without GDEX; other addresses fall back to th
 - GDEX's `osdf-data.gdex.ucar.edu` nginx alias drops CORS on its 301, so browsers can't read it; the Pelican director (`osdf-director.osg-htc.org`) does send CORS. GDEX reads otherwise happen server-side in CI.
 - ERA5 stores are area-chunked (~12 MB per chunk); live point histories pull gigabytes. That is why the precompute/ARCO layer exists. CONUS404 NetCDF is stored contiguous, which makes per-cell caching impractical too.
 - `gdex_probe.py`/`gdex-probe.yml` note that the dev sandbox can't reach GDEX hosts. Expect data builds to work only in CI or with open egress.
-- `deploy/k8s.yaml` pins `:latest`; use the SHA tag for reproducible rollouts.
 - ERA5 0.25° (~31 km) under-represents ridgetop wind and snow.
 
 ## Other docs
