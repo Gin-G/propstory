@@ -3,4 +3,4 @@ kind: Kustomization
 resources: [k8s.yaml]
 images:
   - name: ghcr.io/gin-g/propstory-ui
-    newTag: latest  # CI replaces this with the commit SHA
+    newTag: 474b25b7bfcc37b57d3de3dd14eda03d2488d1d2
